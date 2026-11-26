@@ -198,4 +198,8 @@ The Solidity smart contracts for **Laboratory Exercise 5** (exercises 3 & 4 comb
   * **Standard:** ERC-20 with OpenZeppelin `ERC20` and `Ownable` modules
   * **Minting:** Restricted to the contract owner (`onlyOwner`) via `mint(to, amount)`
   * **Target Network:** Sepolia Ethereum Testnet
-  * **Tools Used:** OpenZeppelin Contracts, Remix IDE, MetaMask, Sepolia Etherscan Explorer
+  * **Tools Used:** OpenZeppelin Contracts, Remix IDE, MetaMask / Rabby, Sepolia Etherscan Explorer
+* **Live Deployment & Verification Details:**
+  * **Contract Address:** [`0x5c44a80D78B51c49A3dDF52608e21B359CA33571`](https://sepolia.etherscan.io/token/0x5c44a80D78B51c49A3dDF52608e21B359CA33571)
+  * **Instructor Transfer Tx Hash (10 ALPER):** [`0xbbf41569d741e3ca4c1574ad61ab4bddec797372d9c9b1c35612d4c1ad6735c3`](https://sepolia.etherscan.io/tx/0xbbf41569d741e3ca4c1574ad61ab4bddec797372d9c9b1c35612d4c1ad6735c3)
+  * **Recipient Wallet:** `0x072744B3CD09D2FB29d06781eBaB79f3035D27b4`
