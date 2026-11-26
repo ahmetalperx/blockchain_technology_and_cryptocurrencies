@@ -1,5 +1,48 @@
+# Blockchain Technology and Cryptocurrencies
+
+This repository contains the laboratory implementations for the **Blockchain Technology and Cryptocurrencies** course at **FERIT (Faculty of Electrical Engineering, Computer Science and Information Technology Osijek)**.
+
+---
+
+## 📌 Overview
+
+The project implements core blockchain and cryptographic primitives in Python:
+
+* **Task 1 (Base58 Encoding & Decoding):** Converts raw text into Bitcoin's Base58 format and decodes it back.
+* **Task 2 (SHA-256 Hashing):** Computes cryptographic hash digests using SHA-256.
+* **Task 3 (Cryptocurrency & Blockchain Architecture):** An object-oriented simulation containing `Transaction`, `Block`, `Blockchain`, and `Wallet` classes with automatic Genesis block generation, previous-hash chaining, and JSON serialization.
+* **Task 4 (Tokenomics & Supply Analysis):** A mathematical and economic explanation of cryptocurrency market capitalization, analyzing why Shiba Inu cannot realistically reach \$0.10.
+
+---
+
+## ⚙️ Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ahmetalperx/blockchain_technology_and_cryptocurrencies.git
+   cd blockchain_technology_and_cryptocurrencies
+   ```
+
+2. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+---
+
+## 🚀 Execution
+
+Run the main program:
+
+```bash
+python main.py
 ```
 
+---
+
+## 🖥️ Program Output
+
+```text
 # -------------------------------------------------- << task_1 >> -------------------------------------------------- #
 
 text = FERIT
@@ -101,5 +144,58 @@ For Shiba Inu to reach $0.10, its market cap would need to exceed double the ent
 Due to this enormous circulating supply, reaching 10 cents is economically impossible.
 
 # ------------------------------------------------------------------------------------------------------------------ #
-
 ```
+
+---
+
+## 💎 Laboratory Exercise 5: Ethereum and Smart Contracts
+
+The Solidity smart contracts for **Laboratory Exercise 5** (exercises 3 & 4 combined) are located in the [`contracts/`](./contracts) directory:
+
+### 1. Assignment 1: Inheritance & Array Manipulation (`contracts/Assignment1_ParentChild.sol`)
+
+* **`Parent` Contract:** Contains an internal statically initialized array `[2, 4, 6, 8, 10]` with functions:
+  * `get(uint i)`: Returns the element at index `i` (with boundary checks).
+  * `getArr()`: Returns the entire array.
+  * `push(uint i)`: Appends an element to the array.
+  * `pop()`: Removes the last element from the array.
+  * `getLength()`: Returns the current length of the array.
+  * `remove(uint index)`: Compacts the array by shifting elements left and popping the last slot.
+  * `increaseValue(uint index, uint amount)`: Increases the element value by a given amount.
+  * `decreaseValue(uint index, uint amount)`: Decreases the element value by a given amount.
+* **`Child` Contract (`is Parent`):** Inherits from `Parent` and extends its capabilities:
+  * `squareAllElements()`: Squares every number in the array.
+  * `contains(uint number)`: Returns a boolean indicating whether the specified number exists in the array.
+  * `arrayAvg`: Private state variable initialized to 0 in the constructor.
+  * `setAverage()`: Calculates and sets `arrayAvg` to the average of all array elements.
+  * `getAverage()`: Getter returning `arrayAvg`.
+
+#### 📸 Remix IDE Execution & Verification Screenshots
+
+1. **Solidity Source Code in Remix IDE:**
+   ![Solidity Source Code in Remix IDE](screenshots/01_solidity_editor.png)
+
+2. **Compilation Success (`solc 0.8.34`):**
+   ![Compilation Success](screenshots/02_compilation_success.png)
+
+3. **Deployment on Remix VM (`Child` Contract):**
+   ![Contract Deployed](screenshots/03_contract_deployed.png)
+
+4. **Interactive Contract Method Execution (`contains`, `getArr`, `getAverage`):**
+   ![Contract Interactions](screenshots/04_contract_interactions.png)
+
+5. **Transaction History & Recorder Logs:**
+   ![Transaction History](screenshots/05_transaction_history.png)
+
+---
+
+### 2. Assignment 2: ERC-20 Token Deployment (`contracts/AlperToken.sol`)
+
+* **Token Specifications:**
+  * **Token Name:** `AlperCoin`
+  * **Token Symbol:** `ALPER`
+  * **Initial Supply:** `200` tokens (minted directly to the deployer's wallet)
+  * **Standard:** ERC-20 with OpenZeppelin `ERC20` and `Ownable` modules
+  * **Minting:** Restricted to the contract owner (`onlyOwner`) via `mint(to, amount)`
+  * **Target Network:** Sepolia Ethereum Testnet
+  * **Tools Used:** OpenZeppelin Contracts, Remix IDE, MetaMask, Sepolia Etherscan Explorer
