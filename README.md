@@ -203,3 +203,54 @@ The Solidity smart contracts for **Laboratory Exercise 5** (exercises 3 & 4 comb
   * **Contract Address:** [`0x5c44a80D78B51c49A3dDF52608e21B359CA33571`](https://sepolia.etherscan.io/token/0x5c44a80D78B51c49A3dDF52608e21B359CA33571)
   * **Instructor Transfer Tx Hash (10 ALPER):** [`0xbbf41569d741e3ca4c1574ad61ab4bddec797372d9c9b1c35612d4c1ad6735c3`](https://sepolia.etherscan.io/tx/0xbbf41569d741e3ca4c1574ad61ab4bddec797372d9c9b1c35612d4c1ad6735c3)
   * **Recipient Wallet:** `0x072744B3CD09D2FB29d06781eBaB79f3035D27b4`
+
+---
+
+## 🤖 AI-Powered Blockchain & Cryptocurrency Live Analyst (`index.html`)
+
+An interactive, voice-enabled quantitative crypto strategist and on-chain forensic assistant designed for real-time blockchain analysis across multiple Layer 1 and Layer 2 ecosystems.
+
+### 🏗️ Decoupled Client-Server Architecture
+
+This repository includes the standalone **Frontend WebSocket Client** ([`index.html`](./index.html)), which streams real-time text transcripts and 24 kHz PCM audio over a persistent WebSocket connection (`ws://localhost:8000/ws`):
+
+```mermaid
+flowchart LR
+    UI["Frontend Client (index.html)<br/>Tailwind CSS + Web Audio GainNode"] <-->|WebSocket JSON / PCM Stream| BE["Private Orchestration Service<br/>(Excluded from Public Repo)"]
+    BE <--> LLM["Multimodal Live AI Engine<br/>Zero-Hallucination & Voice TTS"]
+    BE <--> TOOLS["36 Real-Time On-Chain & Market Tools<br/>Etherscan v2 · Alchemy · Binance · DefiLlama · Mempool · RPCs"]
+```
+
+> **🔒 Security & Private Modules Notice:**
+> For API key security (Gemini Live, Alchemy, Etherscan v2, CoinMarketCap) and intellectual property protection, the backend orchestration service, system prompt configuration, and tool execution handlers are intentionally excluded from this public repository.
+
+---
+
+### ✨ Key Frontend Features (`index.html`)
+
+* **Real-Time WebSocket Streaming:** Full-duplex client handling text streaming, 24 kHz Int16 PCM audio chunks, interruption events, and turn completion states over `ws://localhost:8000/ws`.
+* **Zero-Drop Web Audio `GainNode` Architecture:** Muting/unmuting adjusts the `GainNode` gain smoothly (`0` / `1`) without destroying active audio buffers or dropping incoming chunks.
+* **Persistent User Preferences:** Chat history (`chat_history`), mute status (`is_muted`), and voice profile (`Schedar` / `Autonoe`) are persisted via `localStorage`.
+* **Curated Multi-Tool Query Generator (Dice Button):** Includes 20 institutional-grade analytical prompts covering cross-chain forensics, smart contract audits, DeFi TVL/yields, derivatives funding rates, and epistemic honesty tests.
+
+---
+
+### 🛠️ Integrated Diagnostic Tool Suite (36 Live Tools)
+
+During live demonstrations, the orchestration layer exposes **36 real-time blockchain and financial market diagnostic tools** across 5 domains:
+
+| Domain | Integrated Providers | Key Capabilities |
+| :--- | :--- | :--- |
+| **Ethereum Forensics & Smart Contracts** | Etherscan v2, Alchemy, Blockscout, ENS Ideas | Address audit & top recipient analysis, ERC-20 token balances, asset/NFT transfer history, verified Solidity source code & ABI inspection, ENS resolution, ETH supply & EIP-1559 burn tracking, gas oracle |
+| **Multi-Chain & Layer 2 RPCs** | PublicNode EVM RPCs (7 Chains), Solana Mainnet RPC | Parallel native balance queries across Ethereum, Arbitrum, Optimism, Base, Polygon, BSC, and Avalanche; real-time cross-chain gas comparison; Solana account & transaction signatures |
+| **Bitcoin & Mining Analytics** | Mempool.space, Blockchain.info | BTC address balance & transaction forensics, recommended fee tiers (`sat/vB`), difficulty adjustment epoch progress, block height & current block subsidy |
+| **DeFi, Stablecoins & Security** | DefiLlama, DexScreener | Top chains & protocols by TVL, verified DeFi pool yields (APY), stablecoin circulating supply (USDT/USDC/DAI), DEX liquidity & volume, historical DeFi hack & exploit database |
+| **Spot Markets & Derivatives** | Binance Spot & Futures, CoinGecko, Alternative.me | Real-time prices, 14-day RSI & 7/25-day SMAs, live order book depth & bid-ask spread, perpetual futures funding rates, global market metrics, sector performance, Fear & Greed Index |
+
+---
+
+### 🧠 Core Behavioral Principles
+
+1. **Strict Epistemic Honesty (Zero Hallucination):** Strictly prohibited from fabricating balances, transaction hashes, or unverified off-chain claims; explicitly responds *"I do not know"* when verifiable data is unavailable.
+2. **Dynamic Language Mirroring:** Automatically detects and responds in the exact language of the user's prompt.
+3. **Speech-Optimized Output:** Outputs clean conversational prose without raw markdown symbols and formats all numerical metrics in standard digits for natural TTS pronunciation.
