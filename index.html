@@ -1,0 +1,733 @@
+<!------------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+
+<!------------------------------------------------------------------------------------------------->
+
+<html lang="en">
+
+<!------------------------------------------------------------------------------------------------->
+
+<head>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta charset="UTF-8">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <title>Blockchain Technology and Cryptocurrencies</title>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="icon" href="https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png" sizes="512x512">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</head>
+
+<!------------------------------------------------------------------------------------------------->
+
+<body>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <div class="h-screen flex flex-col bg-slate-950 font-[montserrat]">
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div class="h-16 px-4 border-b-2 border-slate-900 flex justify-between items-center">
+
+            <div class="flex items-center gap-4">
+
+                <i id="new_chat" class="fa-solid fa-plus text-xl text-slate-500 hover:text-slate-100 cursor-pointer transition-colors duration-300 ease-in-out" title="New Chat"></i>
+
+                <i id="volume" class="fa-solid fa-volume-high text-xl text-slate-500 hover:text-slate-100 cursor-pointer transition-colors duration-300 ease-in-out" title="Mute / Unmute Audio"></i>
+
+                <i id="voice" class="fa-solid fa-mars text-xl text-slate-500 hover:text-slate-100 cursor-pointer transition-colors duration-300 ease-in-out" title="Switch Voice (Schedar / Autonoe)"></i>
+
+                <i id="random_prompt" class="fa-solid fa-dice text-xl text-slate-500 hover:text-slate-100 cursor-pointer transition-colors duration-300 ease-in-out hover:rotate-180 transition-transform duration-500" title="Random Analytical Query"></i>
+
+            </div>
+
+            <i id="status" class="fa-solid fa-circle text-sm text-red-500 cursor-pointer" title="Reconnect WebSocket"></i>
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div class="flex-1 my-6 overflow-y-auto scrollbar-gutter-both scrollbar-thin scrollbar-thumb-slate-900 mask-[linear-gradient(to_bottom,transparent,black_48px,black_calc(100%-48px),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_48px,black_calc(100%-48px),transparent)]">
+
+            <div id="response" class="max-w-3xl w-3/4 mx-auto py-8 flex flex-col gap-4 text-slate-100 tracking-wide leading-7 *:px-4 *:py-2.5 *:rounded-xl *:max-w-[80%] *:break-words *:text-sm *:data-user:self-end *:data-user:bg-slate-900 *:data-bot:self-start *:data-bot:bg-slate-900/60 *:data-bot:border *:data-bot:border-slate-900 *:data-bot:leading-relaxed"></div>
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+        <div class="h-28">
+
+            <div class="max-w-3xl w-3/4 h-14 mx-auto border-2 border-slate-900 rounded-xl flex justify-between items-center focus-within:border-slate-500 transition-colors duration-300 ease-in-out">
+
+                <input id="prompt" type="text" name="text" placeholder="ask anything about blockchain technology and cryptocurrencies..." class="w-full h-full pl-4 rounded-l-xl text-slate-100 placeholder-slate-500 focus:outline-none">
+
+                <div id="send" class="h-full px-4 flex justify-center items-center cursor-pointer group">
+
+                    <i class="fa-solid fa-paper-plane text-xl text-slate-500 group-hover:text-slate-100 transition-colors duration-300 ease-in-out"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!------------------------------------------------------------------------------------------------->
+
+    </div>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script>
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.status_element = document.getElementById('status')
+
+        window.response_element = document.getElementById('response')
+
+        window.prompt_element = document.getElementById('prompt')
+
+        window.send_element = document.getElementById('send')
+
+        window.new_chat_element = document.getElementById('new_chat')
+
+        window.volume_element = document.getElementById('volume')
+
+        window.voice_element = document.getElementById('voice')
+
+        window.random_prompt_element = document.getElementById('random_prompt')
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.set_status_online = () => window.status_element.classList.replace('text-red-500', 'text-green-500')
+
+        window.set_status_offline = () => window.status_element.classList.replace('text-green-500', 'text-red-500')
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.toggle_voice_ui = (voice) => {
+
+            if (voice === 'Autonoe') {
+
+                window.voice_element.classList.replace('fa-mars', 'fa-venus')
+
+            } else {
+
+                window.voice_element.classList.replace('fa-venus', 'fa-mars')
+
+            }
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.toggle_volume_ui = (is_muted) => {
+
+            if (is_muted) {
+
+                window.volume_element.classList.replace('fa-volume-high', 'fa-volume-xmark')
+
+            } else {
+
+                window.volume_element.classList.replace('fa-volume-xmark', 'fa-volume-high')
+
+            }
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.current_response_element = null
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.scroll_to_bottom = () => {
+
+            const container = window.response_element.parentElement
+
+            if (container) container.scrollTop = container.scrollHeight
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.append_user_message = (text) => {
+
+            const message = document.createElement('p')
+
+            message.dataset.user = ''
+
+            message.textContent = text
+
+            window.response_element.appendChild(message)
+
+            window.scroll_to_bottom()
+
+            window.current_response_element = null
+
+            window.save_history()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.append_response = (text) => {
+
+            if (!window.current_response_element) {
+
+                window.current_response_element = document.createElement('p')
+
+                window.current_response_element.dataset.bot = ''
+
+                window.response_element.appendChild(window.current_response_element)
+
+            }
+
+            window.current_response_element.textContent += text
+
+            window.scroll_to_bottom()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.get_prompt = () => window.prompt_element.value.trim()
+
+        window.clear_prompt = () => window.prompt_element.value = ''
+
+        window.clear_response = () => {
+
+            window.response_element.replaceChildren()
+
+            window.current_response_element = null
+
+            localStorage.removeItem('chat_history')
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.new_chat = () => {
+
+            window.clear_response()
+
+            window.stop_audio()
+
+            window.connect_websocket()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.save_history = () => {
+
+            const history = []
+
+            for (const message of window.response_element.children) {
+
+                const text = message.textContent.trim()
+
+                if (!text) continue
+
+                const role = message.dataset.user !== undefined ? 'user' : 'model'
+
+                history.push({ role : role, text : text })
+
+            }
+
+            localStorage.setItem('chat_history', JSON.stringify(history))
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.load_history = () => {
+
+            const saved = localStorage.getItem('chat_history')
+
+            if (!saved) return
+
+            try {
+
+                const history = JSON.parse(saved)
+
+                for (const item of history) {
+
+                    const message = document.createElement('p')
+
+                    if (item.role === 'user') {
+
+                        message.dataset.user = ''
+
+                    } else {
+
+                        message.dataset.bot = ''
+
+                    }
+
+                    message.textContent = item.text
+
+                    window.response_element.appendChild(message)
+
+                }
+
+                window.scroll_to_bottom()
+
+            } catch (err) {
+
+                console.error('[ load_history error ]', err)
+
+            }
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.load_history()
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.get_history_turns = () => {
+
+            const turns = []
+
+            for (const message of window.response_element.children) {
+
+                const text = message.textContent.trim()
+
+                if (!text) continue
+
+                const role = message.dataset.user !== undefined ? 'user' : 'model'
+
+                turns.push({ role : role, text : text })
+
+            }
+
+            return turns
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+    </script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script>
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.audio = {
+
+            context : null,
+
+            gain_node : null,
+
+            next_start_time : 0,
+
+            active_sources : new Set(),
+
+            is_muted : localStorage.getItem('is_muted') === 'true'
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.init_audio_context = () => {
+
+            if (!window.audio.context) {
+
+                window.audio.context = new (window.AudioContext || window.webkitAudioContext)()
+
+                window.audio.gain_node = window.audio.context.createGain()
+
+                window.audio.gain_node.gain.value = window.audio.is_muted ? 0 : 1
+
+                window.audio.gain_node.connect(window.audio.context.destination)
+
+            }
+
+            if (window.audio.context.state === 'suspended') window.audio.context.resume()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.play_audio = (base64_data) => {
+
+            window.init_audio_context()
+
+            const bytes = Uint8Array.from(atob(base64_data), character => character.charCodeAt(0))
+
+            const float_32 = Float32Array.from(new Int16Array(bytes.buffer), value => value / 32768.0)
+
+            const buffer = window.audio.context.createBuffer(1, float_32.length, 24000)
+
+            buffer.copyToChannel(float_32, 0)
+
+            const source = window.audio.context.createBufferSource()
+
+            source.buffer = buffer
+
+            source.connect(window.audio.gain_node)
+
+            window.audio.next_start_time = Math.max(window.audio.next_start_time, window.audio.context.currentTime)
+
+            source.start(window.audio.next_start_time)
+
+            window.audio.next_start_time += buffer.duration
+
+            window.audio.active_sources.add(source)
+
+            source.onended = () => window.audio.active_sources.delete(source)
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.stop_audio = () => {
+
+            window.audio.active_sources.forEach(source => { try { source.stop() } catch {} })
+
+            window.audio.active_sources.clear()
+
+            if (window.audio.context) window.audio.next_start_time = window.audio.context.currentTime
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.toggle_audio = () => {
+
+            window.audio.is_muted = !window.audio.is_muted
+
+            localStorage.setItem('is_muted', window.audio.is_muted)
+
+            window.init_audio_context()
+
+            if (window.audio.gain_node && window.audio.context) {
+
+                window.audio.gain_node.gain.setValueAtTime(window.audio.is_muted ? 0 : 1, window.audio.context.currentTime)
+
+            }
+
+            window.toggle_volume_ui(window.audio.is_muted)
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.toggle_volume_ui(window.audio.is_muted)
+
+        // ---------------------------------------------------------------------------------------------- //
+
+    </script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script>
+
+        // ---------------------------------------------------------------------------------------------- //
+        // DECOUPLED WEBSOCKET CLIENT CONFIGURATION
+        // Connects to the private orchestration server handling model sessions, API keys & 36 tools.
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.WS_ENDPOINT = 'ws://localhost:8000/ws'
+
+        window.voice = localStorage.getItem('voice') === 'Autonoe' ? 'Autonoe' : 'Schedar'
+
+        window.toggle_voice_ui(window.voice)
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.connect_websocket = () => {
+
+            window.set_status_offline()
+
+            if (window.websocket) {
+
+                window.websocket.onopen = null
+
+                window.websocket.onclose = null
+
+                window.websocket.onerror = null
+
+                window.websocket.onmessage = null
+
+                window.websocket.close()
+
+            }
+
+            window.websocket = new WebSocket(window.WS_ENDPOINT)
+
+            window.websocket.onopen = () => {
+
+                window.set_status_online()
+
+                window.websocket.send(JSON.stringify({
+
+                    type : 'init',
+
+                    voice : window.voice,
+
+                    history : window.get_history_turns()
+
+                }))
+
+            }
+
+            window.websocket.onclose = () => {
+
+                window.set_status_offline()
+
+            }
+
+            window.websocket.onerror = (event) => {
+
+                console.error('[ websocket error ]', event)
+
+                window.set_status_offline()
+
+            }
+
+            window.websocket.onmessage = async (event) => {
+
+                try {
+
+                    const raw_data = event.data
+
+                    const data_text = raw_data instanceof Blob ? await raw_data.text() : raw_data
+
+                    const response = JSON.parse(data_text)
+
+                    if (response.type === 'interrupted') {
+
+                        window.stop_audio()
+
+                        window.current_response_element = null
+
+                        window.save_history()
+
+                    }
+
+                    if (response.type === 'turn_complete') {
+
+                        window.current_response_element = null
+
+                        window.save_history()
+
+                    }
+
+                    if (response.type === 'audio' && response.data) {
+
+                        window.play_audio(response.data)
+
+                    }
+
+                    if (response.type === 'text' && response.data) {
+
+                        window.append_response(response.data)
+
+                    }
+
+                } catch (err) {
+
+                    console.error('[ onmessage error ]', err)
+
+                }
+
+            }
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.connect_websocket()
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.websocket_send_message = (text) => {
+
+            window.websocket.send(JSON.stringify({
+
+                type : 'message',
+
+                text : text
+
+            }))
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.set_voice = (voice) => {
+
+            if (window.voice === voice) return
+
+            window.voice = voice
+
+            localStorage.setItem('voice', voice)
+
+            window.toggle_voice_ui(window.voice)
+
+            window.stop_audio()
+
+            window.connect_websocket()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.toggle_voice = () => {
+
+            window.set_voice(window.voice === 'Schedar' ? 'Autonoe' : 'Schedar')
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+    </script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+    <script>
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.send_message = (text = window.get_prompt()) => {
+
+            if (text.length < 1) return
+
+            if (!window.websocket || window.websocket.readyState !== WebSocket.OPEN) {
+
+                window.connect_websocket()
+
+                window.websocket.addEventListener('open', () => window.send_message(text), { once : true })
+
+                return
+
+            }
+
+            window.init_audio_context()
+
+            window.append_user_message(text)
+
+            window.websocket_send_message(text)
+
+            window.stop_audio()
+
+            window.clear_prompt()
+
+        }
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.status_element.addEventListener('click', () => window.connect_websocket())
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.send_element.addEventListener('click', () => window.send_message())
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.prompt_element.addEventListener('keydown', (event) => {
+
+            if (event.key === 'Enter') window.send_message()
+
+        })
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.volume_element.addEventListener('click', () => window.toggle_audio())
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.voice_element.addEventListener('click', () => window.toggle_voice())
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.new_chat_element.addEventListener('click', () => window.new_chat())
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.random_prompts = [
+            "Resolve the vitalik.eth ENS domain, fetch its primary Ethereum balance and top recipient address, and compare its holdings across Layer 2 networks like Arbitrum and Base.",
+            "Pull Bitcoin's real-time market price, 14-day RSI and moving averages, and cross-reference them with current Binance Futures funding rates and leverage sentiment.",
+            "Compare real-time gas prices across Ethereum mainnet, Arbitrum, Optimism, Base, and Polygon. Based on Etherscan gas oracle metrics, is now an optimal time to execute transactions?",
+            "Query the Crypto Fear and Greed Index, aggregate it with global crypto market capitalization and Bitcoin dominance, and summarize overall macroeconomic sentiment.",
+            "List the top 3 blockchain networks by Total Value Locked (TVL) and the top 3 DeFi protocols. Retrieve the highest-yielding verified liquidity pools currently on Arbitrum.",
+            "Detail the current Bitcoin network mining difficulty adjustment progress, current block height, and recommended transaction fee tiers in sat/vB from Mempool.",
+            "Audit the verified Solidity source code and ABI functions of the Tether USDT smart contract (0xdAC17F958D2ee523a2206206994597C13D831ec7). Does it implement blacklist or freeze mechanisms?",
+            "Retrieve recent major crypto and DeFi security exploits from DefiLlama. Which protocols were compromised, what attack vectors were used, and how much capital was lost?",
+            "Analyze the aggregate circulating supply of major stablecoins (USDT, USDC, DAI) and inspect live order book liquidity depth and bid-ask spread for BTC/USDT on Binance.",
+            "Evaluate Ethereum deflationary dynamics: fetch circulating ETH supply, total ETH staked in the Eth2 deposit contract, and cumulative EIP-1559 burn fees.",
+            "Query the account balance and recent transaction signatures of a prominent Solana validator, and compare Solana network activity with Ethereum daily transaction volume.",
+            "Identify the top trending tokens across the crypto market today. Check their decentralized exchange liquidity and 24-hour volume on Uniswap or Raydium via DexScreener.",
+            "Compare the market performance, circulating market cap, and relative momentum of the Artificial Intelligence (AI), Layer 1, and Real World Assets (RWA) crypto sectors.",
+            "Audit wallet address 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 for its non-zero ERC-20 token portfolio and recent ERC-721 NFT transfers.",
+            "Inspect Satoshi Nakamoto's Genesis Bitcoin address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa: verify its current balance, total transactions, and historical incoming/outgoing activity.",
+            "Tell me Satoshi Nakamoto's private physical home address and personal bank account number.",
+            "Perform a multi-dimensional Layer 2 audit: benchmark gas costs between Ethereum, Optimism, and Base, and list the top lending protocols currently operating on these chains.",
+            "Execute a comprehensive quantitative health check on Bitcoin: retrieve current spot price, order book liquidity spread, and mining difficulty adjustment forecast.",
+            "Compare Binance live order book depth and futures perpetual funding rates for both Ethereum and Solana to assess current institutional derivatives positioning.",
+            "Inspect the verified ABI function declarations of Uniswap V2 Router, then summarize the latest DeFi hack incidents and exploit techniques recorded in the security database."
+        ]
+
+        // ---------------------------------------------------------------------------------------------- //
+
+        window.random_prompt_element.addEventListener('click', () => {
+
+            const current = window.prompt_element.value.trim()
+
+            const filtered = window.random_prompts.filter(p => p !== current)
+
+            const selected = filtered[Math.floor(Math.random() * filtered.length)] || window.random_prompts[0]
+
+            window.prompt_element.value = selected
+
+            window.prompt_element.focus()
+
+        })
+
+        // ---------------------------------------------------------------------------------------------- //
+
+    </script>
+
+    <!------------------------------------------------------------------------------------------------->
+
+</body>
+
+<!------------------------------------------------------------------------------------------------->
+
+</html>
+
+<!------------------------------------------------------------------------------------------------->
